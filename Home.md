@@ -1,1 +1,14 @@
-Welcome to the oso wiki!
+Welcome to the OSo wiki!
+
+## Toolchain
+
+Before you can compile OSo, you first need to install the cross-compiler:
+
+1. Download the aarch64-none-elf cross compiler for your development system from [ARM website](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads). This project is using version `(Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626`.
+2. Untar it to your desired location by running:
+
+```
+$ bash tar -xaf arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-elf.tar.xz -C /path/to/dest
+```
+
+The `/path/to/dest` will be passed to make to build the project.
