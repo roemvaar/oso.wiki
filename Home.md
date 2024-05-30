@@ -8,7 +8,21 @@ Before you can compile OSo, you first need to install the cross-compiler:
 2. Untar it to your desired location by running:
 
 ```
-$ bash tar -xaf arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-elf.tar.xz -C /path/to/dest
+$ bash tar -xaf arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-elf.tar.xz -C /path/to/cross_toolchain
 ```
 
-The `/path/to/dest` will be passed to make to build the project.
+The `/path/to/cross_toolchain` will be passed to make to build the project.
+
+## Build
+
+To build for Raspberry Pi 4, run:
+
+```
+$ make
+```
+
+For Qemu, use:
+
+```
+$ make TARGET=qemu
+```
