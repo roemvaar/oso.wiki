@@ -8,7 +8,7 @@ The Raspberry Pi 4 startup sequence is:
 <!-- TODO: check the modifications I did to config.txt
 To be able to run our simple OS, the `config.txt.` file should be th following: -->
 4. `boot.S` is the first code to run, it makes sure that the code is running in the main
-processor, hang all other cores, i.e., this is a single core OS, and make sure that we are
+processor, hang the other three cores, i.e., OSo is a single core, and make sure that we are
 running on execution level 1 (hypervisor). After the set up and checks are completed,
 `boot.S` jumps to the `kmain` function.
 5. `kmain` do some initialization and then starts the scheduler 
