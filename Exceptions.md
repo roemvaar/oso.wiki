@@ -9,10 +9,7 @@ Asynchronous exceptions taken to AArch64 state are also known as interrupts.
 
 ## Exception Levels
 
-The ARMv8 defines four Exception levels: EL0, EL1, EL2, and EL3.
-
-EL3 is the highest level and EL0 the lowest.
-
+The ARMv8 defines four Exception levels: EL0, EL1, EL2, and EL3. EL3 is the highest level and EL0 the lowest.
 Unprivileged execution is any execution that occurs at EL0.
 
 For the purpose of this project, the current Exception level changes ONLY 
