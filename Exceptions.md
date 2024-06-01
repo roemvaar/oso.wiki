@@ -1,4 +1,4 @@
-There are two types of exceptions, synchronous and asynchronous.
+An exception is an event that causes context switch. There are two types of exceptions, synchronous and asynchronous.
 
 Instructions that intentionally cause an exception to be taken are called exception
 producing instructions. For the purpose of this project, we only care about `SVC`,
