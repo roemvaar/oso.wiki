@@ -1,6 +1,17 @@
 Welcome to the OSo wiki!
 
-OSo ("bear" in Spanish) is a microkernel for embedded systems. It currently support Raspberry Pi 4 Model B. 
+OSo ("bear" in Spanish) is a microkernel for embedded systems. It currently support Raspberry Pi 4 Model B.
+
+OSo is an uninterruptable micro-kernel with minimal functionality:
+
+* Create, destroy, schedule tasks
+* Communication between tasks
+* Handle interrupts
+
+Everything else, including device management, is left to tasks, which can be prioritized.
+
+Privileged code, but memory protection is optional. Though no memory protection,sharing memory between tasks
+is avoided (because sharing requires synchronization).
 
 ## Toolchain
 
