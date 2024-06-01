@@ -1,5 +1,7 @@
 Welcome to the OSo wiki!
 
+OSo ("bear" in Spanish) is a microkernel for embedded systems. It currently support Raspberry Pi 4 Model B. 
+
 ## Toolchain
 
 Before you can compile OSo, you first need to install the cross-compiler:
