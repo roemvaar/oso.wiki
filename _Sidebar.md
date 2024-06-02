@@ -1,5 +1,7 @@
   * [Home](https://github.com/roemvaar/oso/wiki)
-  * [Build](https://github.com/roemvaar/oso/wiki/Build)
+  * [Development](https://github.com/roemvaar/oso/wiki/Development)
+  * [Platforms](https://github.com/roemvaar/oso/wiki/Platforms)
+  * [Internals](https://github.com/roemvaar/oso/wiki/Internals)
   * [Tutorials](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage)
     * [Run on QEMU](https://github.com/roemvaar/oso/wiki/Tutorials#run-on-qemu)
     * [Create Your App](https://github.com/roemvaar/oso/wiki/Tutorials#create-your-app)
