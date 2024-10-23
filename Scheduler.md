@@ -18,3 +18,13 @@ These scenarios are:
 2. Exception occurs, context switch from T1 to kernel
 3. Kernel runs, decides which task should run next (say T2)
 4. Kernel returns from exception, context switch from kernel to T2
+
+## Scheduling - First Iteration:
+
+1. After kernel startup `start_kernel` there is only one task ready `init_task`.
+2. The next step is to create the `first_user_task`, which will run a demo. 
+3. Five priorities are supported. We won't have a queue per priority, this will be an optimization for later.
+3. The maximum number of tasks (MAX_TASKS) are 64.
+4. A fixed array of task descriptors, size of MAX_TASKS.
+5. A fixed array of process stacks. Each process will have a stack.
+6. Use round robin algorithm (FIFO).
