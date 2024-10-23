@@ -1,3 +1,7 @@
+# OSo Kernel Internals
+
+Kernel's main responsibilities include task creation, task scheduling, and task termination.
+
 ## Memory Map
 
 ## Calling Convention (ARM64v8)
