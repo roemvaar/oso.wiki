@@ -1,4 +1,4 @@
-The scheduler is the subsystem that manages tasks. Kernel's main responsibilities include task creation, task scheduling, and task termination.
+The scheduler is the subsystem that manages tasks.
 
 ## Timeline
 
