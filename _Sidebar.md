@@ -2,6 +2,7 @@
   * [Development](https://github.com/roemvaar/oso/wiki/Development)
   * [Platforms](https://github.com/roemvaar/oso/wiki/Platforms)
   * [Internals](https://github.com/roemvaar/oso/wiki/Internals)
+    * [Tracking System State](https://github.com/roemvaar/oso/wiki/State)
     * [Scheduler](https://github.com/roemvaar/oso/wiki/Scheduler)
   * [Tutorials](https://github.com/roemvaar/oso/wiki/Tutorials)
     * [Run on QEMU](https://github.com/roemvaar/oso/wiki/Tutorials#run-on-qemu)
