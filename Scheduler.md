@@ -24,7 +24,14 @@ These scenarios are:
 1. After kernel startup `start_kernel` there is only one task in the system `init_task`.
 2. The next step is to create the `first_user_task`, which will run a demo. This is the first task that is actually runnable.
 3. Five priority levels are supported, from 0 to 4. We will use a "priority queue array".
-4. We have a special priority that is the `idle_task`, this task will run whenever there
+
+```
+#define PRIORITY_LEVELS 5
+#define MAX_PRIORITY 0
+#define MIN_PRIORITY (PRIORITY_LEVELS - 1)
+```
+
+4. Whenever there are no tasks available to run in neither ready queue we will run the `idle_task`.
 are no tasks available to run on the system.
 3. The maximum number of tasks (MAX_TASKS) are 64.
 4. A fixed array of task descriptors, size of MAX_TASKS.
