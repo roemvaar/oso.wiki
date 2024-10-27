@@ -22,7 +22,9 @@ These scenarios are:
 ## Scheduling - First Iteration (version 0.1):
 
 1. After kernel startup `start_kernel` there is only one task in the system `init_task`.
+
 2. The next step is to create the `first_user_task`, which will run a demo. This is the first task that is actually runnable.
+
 3. Five priority levels are supported, from 0 to 4. We will use a "priority queue array".
 
 ```
@@ -30,6 +32,8 @@ These scenarios are:
 #define MAX_PRIORITY 0
 #define MIN_PRIORITY (PRIORITY_LEVELS - 1)
 ```
+
+4. Priority queue array: since each priority level will have its own queue, we need an array where each index represents a specific priority. For version 0.1, we will use a linked list based queue that will support the enqueuing and dequeuing.
 
 4. Whenever there are no tasks available to run in neither ready queue we will run the `idle_task`.
 are no tasks available to run on the system.
