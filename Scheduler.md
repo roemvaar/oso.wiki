@@ -19,11 +19,13 @@ These scenarios are:
 3. Kernel runs, decides which task should run next (say T2)
 4. Kernel returns from exception, context switch from kernel to T2
 
-## Scheduling - First Iteration:
+## Scheduling - First Iteration (version 0.1):
 
-1. After kernel startup `start_kernel` there is only one task ready `init_task`.
-2. The next step is to create the `first_user_task`, which will run a demo. 
-3. Five priorities are supported. We won't have a queue per priority, this will be an optimization for later.
+1. After kernel startup `start_kernel` there is only one task in the system `init_task`.
+2. The next step is to create the `first_user_task`, which will run a demo. This is the first task that is actually runnable.
+3. Five priority levels are supported, from 0 to 4. We will use a "priority queue array".
+4. We have a special priority that is the `idle_task`, this task will run whenever there
+are no tasks available to run on the system.
 3. The maximum number of tasks (MAX_TASKS) are 64.
 4. A fixed array of task descriptors, size of MAX_TASKS.
 5. A fixed array of process stacks. Each process will have a stack.
