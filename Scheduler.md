@@ -21,11 +21,11 @@ These scenarios are:
 
 ## Scheduling - First Iteration (version 0.1):
 
-1. After kernel startup `start_kernel` there is only one task in the system `init_task`.
+* After kernel startup `start_kernel`, there is only one task in the system, `init_task.` During `start_kernel,` we initialize the scheduler using `sched_init`; inside this function, we need to initialize the priority queues.
 
-2. The next step is to create the `first_user_task`, which will run a demo. This is the first task that is actually runnable.
+* The next step is to create the `first_user_task`, which will run a demo. This is the first task that is actually runnable.
 
-3. Five priority levels are supported, from 0 to 4. We will use a "priority queue array".
+* Five priority levels are supported, from 0 to 4.
 
 ```
 #define PRIORITY_LEVELS 5
@@ -33,11 +33,15 @@ These scenarios are:
 #define MIN_PRIORITY (PRIORITY_LEVELS - 1)
 ```
 
-4. Priority queue array: since each priority level will have its own queue, we need an array where each index represents a specific priority. For version 0.1, we will use a linked list based queue that will support the enqueuing and dequeuing.
+* Priority queue array: since each priority level will have its own queue, we need an array where each index represents a specific priority. For version 0.1, we will use a linked list-based queue supporting enqueuing and dequeuing.
 
-4. Whenever there are no tasks available to run in neither ready queue we will run the `idle_task`.
-are no tasks available to run on the system.
-3. The maximum number of tasks (MAX_TASKS) are 64.
-4. A fixed array of task descriptors, size of MAX_TASKS.
-5. A fixed array of process stacks. Each process will have a stack.
-6. Use round robin algorithm (FIFO).
+* The `struct task_struct` has a `priority` field.
+
+* When a new task is created using `task_create`, the user needs to pass
+the priority and a pointer to the function for the task. Priority needs to be greater than or equal to MAX_PRIORITY (0) and less than or equal to MIN_PRIORITY (4). Once `task_create` has initialized the `struct task_struct` corresponding to this new task, it needs to `enqueue` this task into its corresponding priority queue.
+
+* When the scheduler needs to select the next task, it will dequeue from the highest-priority non-empty queue. When there is more than one runnable task on a priority queue, the scheduler will use the round-robin algorithm (FIFO) to schedule the next task.
+
+* If no tasks are available to run in either ready queue, we will run the `idle_task`.
+
+* The maximum number of tasks (MAX_TASKS) is 64. We have a fixed array of task descriptors of MAX_TASKS size. A fixed array of process stacks. Each process will have a stack.
