@@ -35,6 +35,8 @@ These scenarios are:
 
 * Priority queue array: since each priority level will have its own queue, we need an array where each index represents a specific priority. For version 0.1, we will use a linked list-based queue supporting enqueuing and dequeuing.
 
+![priority_queues_array](https://github.com/user-attachments/assets/e055cd06-cb94-4105-a86a-3527f330b21d)
+
 * The `struct task_struct` has a `priority` field.
 
 * When a new task is created using `task_create`, the user needs to pass
