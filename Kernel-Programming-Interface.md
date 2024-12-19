@@ -1,7 +1,7 @@
 ## Tasks
 
 ```c
-int task_create(int priority, EntryPoint_t code);
+int task_create(int priority, void (*task_code)(void));
 int task_tid();
 int task_parent_tid();
 void task_yield();
@@ -25,8 +25,8 @@ int int_await_event(int event_id);
 ## Name Server Interface
 
 ```c
-int srv_register_as(const char *name);
-int srv_who_is(const char *name);
+int server_register_as(const char *name);
+int server_who_is(const char *name);
 ```
 
 ## Clock Server Interface
