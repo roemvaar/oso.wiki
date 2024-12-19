@@ -2,8 +2,8 @@
 
 Kernel's main responsibilities include task creation, task scheduling, and task termination.
 
-## Memory Map
-
-## Calling Convention (ARM64v8)
-
-https://book.hacktricks.xyz/macos-hardening/macos-security-and-privilege-escalation/macos-apps-inspecting-debugging-and-fuzzing/arm64-basic-assembly
+* [Init](https://github.com/roemvaar/oso/wiki/Kernel-Init)
+* [Scheduler](https://github.com/roemvaar/oso/wiki/Scheduler)
+* [Memory Management](https://github.com/roemvaar/oso/wiki/Memory-Management)
+* [Exceptions](https://github.com/roemvaar/oso/wiki/Exceptions)
+* [Tracking System State](https://github.com/roemvaar/oso/wiki/State)
