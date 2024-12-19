@@ -1,12 +1,6 @@
 # Memory
 
-OSo does not support dynamic memory allocation, it manages task
-descriptors using static memory. This means, a fixed-size pool of
-task descriptors is used, and `get_free_task_descriptor()` function
-finds an available slot from that pool when a new task is created.
-
-A process has a program state defined by underlying machine registers
-and the contents of the memory it can access.
+A process has a program state defined by underlying machine registers and the contents of the memory it can access.
 
 The memory of a process can normally be classified into five categories:
 
@@ -16,16 +10,11 @@ The memory of a process can normally be classified into five categories:
 * The heap
 * The stack
 
-A process MUST always have some code and a stack, but need not have any
-of the other categories of memory.
+A process MUST always have some code and a stack, but need not have any of the other categories of memory.
 
-## The Stack
+OSo does not support dynamic memory allocation, it manages task descriptors using static memory. This means, a fixed-size pool of task descriptors is used, and `get_free_task_descriptor()` function finds an available slot from that pool when a new task is created.
 
-The stack is a contiguous area of memory that may be used for storage for
-local variables and for additional arguments to subroutines when there are
-insufficient argument register available.
-
-The stack implementation is full-descending.
+The stack is a contiguous area of memory that may be used for storage for local variables and for additional arguments to subroutines when there are insufficient argument register available. The stack implementation is full-descending.
 
 # Physical Memory Management
 
@@ -69,7 +58,6 @@ This memory can not be used either by the kernel or the user tasks because it is
 * Memory-mapped I/O (MMIO)
 * Peripherals
 
-
 ```
 ------------------- 1GB (RAM size)
                   |
@@ -110,14 +98,37 @@ Figure 1. Memory Layout
 
 The system will support n tasks:
     * From 0 to n - 1
-    * Each task frame will be XXMB bigs
+    * Each task frame will be XXMB big
     * Some fixed tasks will be created at the beginning
         * init_task - parent to all tasks, first entry point to user space
 
 Each process frame will contain:
-    * TaskStruct
+    * Task Struct
         * CPU context
             * general-purpose registers
             * stack pointer
             * frame pointer
     * Task
+
+## Memory Initialization
+
+During system boot up, the kernel code will initialize the memory map. The `initial_task` will be assigned tid 0.
+
+## Memory Allocation Mechanisms
+
+After the system booted up correctly, memory needs to be allocated for each new task that is created. Buddy system and bitmap are two of the most common memory allocations mechanisms.
+
+## Task Memory Assignment
+
+A task has memory reserved for it when it is created, which it uses for its stack. The values of its registers are placed on the stack (or in the `task_structs`) when it is not executing.
+
+When a new task is created, a contiguous block of physical memory on the user memory needs to be allocated for this task. Inside this block, some vital information about the task will be stored, such as the task description data structure, the task context and the stack.
+
+The kernel needs to keep a data structure that contains the information about each task memory block.
+
+## Context Switching
+
+These are the two steps performed by the kernel during a context switch:
+
+1. The kernel saves the state of the currently running task, including its CPU registers and stack pointer.
+2. The kernel restore the state of the next task to be run, switching to its allocated memory space.
