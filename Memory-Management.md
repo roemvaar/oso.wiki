@@ -1,5 +1,10 @@
 # Memory
 
+OSo does not support dynamic memory allocation, it manages task
+descriptors using static memory. This means, a fixed-size pool of
+task descriptors is used, and `get_free_task_descriptor()` function
+finds an available slot from that pool when a new task is created.
+
 A process has a program state defined by underlying machine registers
 and the contents of the memory it can access.
 
@@ -49,7 +54,21 @@ The remainder of the task’s state is saved either in the task descriptor or on
 * The task’s SPSR / CPSR
 * Task context (general purpose registers)
 
-## Memory Layout
+### User Memory
+
+Divide the remaining memory among user tasks.
+
+* Allocate space for **stacks** for each task within the user space.
+* There is no heap and thus no dynamic memory allocation.
+
+### Reserved Regions
+
+This memory can not be used either by the kernel or the user tasks because it is required by the system to operate correctly. Some features that need this memory are:
+
+* Proprietary boot up
+* Memory-mapped I/O (MMIO)
+* Peripherals
+
 
 ```
 ------------------- 1GB (RAM size)
@@ -87,6 +106,8 @@ Reserved for RPi4 |
 ------------------- 0x0000_0000
 ```
 
+Figure 1. Memory Layout
+
 The system will support n tasks:
     * From 0 to n - 1
     * Each task frame will be XXMB bigs
@@ -100,10 +121,3 @@ Each process frame will contain:
             * stack pointer
             * frame pointer
     * Task
-
-## Memory
-
-OSo does not support dynamic memory allocation, it manages task
-descriptors using static memory. This means, a fixed-size pool of
-task descriptors is used, and `get_free_task_descriptor` function
-finds an available slot from that pool when a new task is created.
