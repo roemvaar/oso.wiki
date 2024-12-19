@@ -1,8 +1,10 @@
 The scheduler is the subsystem that manages tasks.
 
+Scheduling is done using static priorities: higher priorities that are ready to execute are guaranteed to execute before lower priority ones.
+
 ## Who calls `schedule`?
 
-There are different scenarios that can invoke the `schedule` function. The main goal of schedule is to select which task will run on the processor, it can be a new task or a `current` task can continue running on the processor.
+There are different scenarios that can invoke the `schedule` function, i.e., the processor switch from running `current` task to running a new task. The main goal of the scheduler is to select which task will run on the processor, it can be a new task or if `current` should continue running on the processor.
 
 These scenarios are:
 
@@ -19,7 +21,7 @@ These scenarios are:
 3. Kernel runs, decides which task should run next (say T2)
 4. Kernel returns from exception, context switch from kernel to T2
 
-## Scheduling - First Iteration (version 0.1):
+## Round Robing with Priorities (version 0.1):
 
 * After kernel startup `start_kernel`, there is only one task in the system, `init_task.` During `start_kernel,` we initialize the scheduler using `sched_init`; inside this function, we need to initialize the priority queues.
 
@@ -37,7 +39,7 @@ These scenarios are:
 
 ![priority_queues_array](https://github.com/user-attachments/assets/e055cd06-cb94-4105-a86a-3527f330b21d)
 
-* The `struct task_struct` has a `priority` field.
+* The `task_struct` has a `priority` field.
 
 * When a new task is created using `task_create`, the user needs to pass
 the priority and a pointer to the function for the task. Priority needs to be greater than or equal to MAX_PRIORITY (0) and less than or equal to MIN_PRIORITY (4). Once `task_create` has initialized the `struct task_struct` corresponding to this new task, it needs to `enqueue` this task into its corresponding priority queue.
